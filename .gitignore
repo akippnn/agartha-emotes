@@ -1,0 +1,7 @@
+build/
+.gradle/
+.pledger/
+.DS_Store
+__pycache__/
+/private/
+/recordings/
