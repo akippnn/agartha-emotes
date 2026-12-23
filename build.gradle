@@ -1,0 +1,35 @@
+plugins { id 'java' }
+group = 'xyz.agartha'
+repositories {
+	mavenCentral()
+	maven { name = 'PaperMC'; url = 'https://repo.papermc.io/repository/maven-public/' }
+	exclusiveContent {
+		forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+		filter { includeGroup 'maven.modrinth' }
+	}
+}
+dependencies {
+	compileOnly "io.papermc.paper:paper-api:${project.paper_api_version}"
+	compileOnly "maven.modrinth:emotecraft:${project.emotecraft_version}"
+	testImplementation "io.papermc.paper:paper-api:${project.paper_api_version}"
+	testImplementation "maven.modrinth:emotecraft:${project.emotecraft_version}"
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testRuntimeOnly 'io.netty:netty-buffer:4.2.7.Final'
+}
+test {
+	useJUnitPlatform()
+	inputs.dir 'emotes'
+	systemProperty 'acceptChanges', project.hasProperty('acceptChanges')
+	outputs.upToDateWhen { !project.hasProperty('acceptChanges') }
+	testLogging { exceptionFormat = 'full'; events 'failed' }
+}
+processResources {
+	inputs.property 'version', project.version
+	filesMatching('plugin.yml') { expand 'version': project.version }
+	from('emotes') {
+		include '*_a.json', '*_b.json'
+		into 'partners'
+	}
+}
+tasks.withType(JavaCompile).configureEach { options.release = 25; options.encoding = 'UTF-8' }
