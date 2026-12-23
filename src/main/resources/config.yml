@@ -1,0 +1,20 @@
+# Partner emotes. 'first' is for the player who asks, 'second' for the one who accepts; without it both do the same.
+# Files come from the folder 'partners' beside this file, or from the plugin. Any Emotecraft emote works.
+# 'apart' is the distance between the two in blocks.
+partners:
+  High Five:
+    first: agartha_high_five_a.json
+    second: agartha_high_five_b.json
+    apart: 2.53
+  Handshake:
+    first: agartha_handshake_a.json
+    second: agartha_handshake_b.json
+    apart: 1.77
+  Salsa:
+    first: agartha_salsa_a.json
+    second: agartha_salsa_b.json
+    apart: 1.81
+  Chicken Dance:
+    first: agartha_chicken_dance_a.json
+    second: agartha_chicken_dance_b.json
+    apart: 1.21
